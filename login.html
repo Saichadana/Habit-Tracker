@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Habit Tracker Login</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                    url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .login-page { 
+        width: 100%; 
+        max-width: 400px;
+        animation: fadeIn 0.8s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .login-card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .login-header { text-align: center; }
+    .login-icon { 
+        font-size: 40px; 
+        color: #4c6ef5;
+        margin-bottom: 10px;
+    }
+    .login-title { 
+        font-size: 24px; 
+        margin: 10px 0 5px; 
+        color: #1b2a55;
+    }
+    .login-subtitle { 
+        color: #666; 
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .form-control { margin-bottom: 18px; }
+    .form-control label { 
+        font-weight: bold; 
+        display: block; 
+        margin-bottom: 5px;
+        color: #334e7b;
+    }
+    .required-asterisk { color: red; }
+
+    .input-wrapper { 
+        position: relative; 
+        display: flex; 
+        align-items: center; 
+    }
+    .input-wrapper input {
+        width: 100%; 
+        padding: 10px; 
+        padding-right: 40px;
+        border-radius: 6px; 
+        border: 1px solid #ddd;
+        font-size: 14px;
+        transition: border 0.3s;
+    }
+    .input-wrapper input:focus {
+        outline: none;
+        border-color: #4c6ef5;
+        box-shadow: 0 0 0 2px rgba(76, 110, 245, 0.2);
+    }
+
+    .toggle-password {
+        position: absolute; 
+        right: 10px; 
+        cursor: pointer;
+        background: none; 
+        border: none; 
+        font-size: 16px;
+        color: #666;
+    }
+
+    .error-message { 
+        color: #e03131; 
+        font-size: 12px; 
+        margin-top: 4px;
+    }
+    .success-message { 
+        color: #2ecc71; 
+        font-size: 12px; 
+        margin-top: 4px;
+    }
+
+    .login-button {
+        width: 100%; 
+        padding: 12px; 
+        cursor: pointer;
+        background: #4c6ef5; 
+        color: white; 
+        border: none; 
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: background 0.3s;
+        margin-top: 10px;
+    }
+    .login-button:hover {
+        background: #3a56d4;
+    }
+    
+    .about-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #666;
+    }
+    
+    .about-link a {
+        color: #4c6ef5;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .about-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login-page">
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="login-icon">📊</div>
+      <h1 class="login-title">Habit Tracker</h1>
+      <p class="login-subtitle">Track your daily habits, achieve your goals</p>
+    </div>
+
+    <form id="loginForm">
+
+      <div class="form-control">
+        <label>Username <span class="required-asterisk">*</span></label>
+        <div class="input-wrapper">
+          <input type="text" id="username" placeholder="e.g., john@123">
+        </div>
+        <small id="userError" class="error-message"></small>
+        <small id="userSuccess" class="success-message"></small>
+      </div>
+
+      <div class="form-control">
+        <label>Password <span class="required-asterisk">*</span></label>
+        <div class="input-wrapper">
+          <input type="password" id="password" placeholder="e.g., Password123">
+          <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+        </div>
+        <small id="passError" class="error-message"></small>
+        <small id="passSuccess" class="success-message"></small>
+      </div>
+
+      <button class="login-button" type="submit">Log In</button>
+      
+    </form>
+    
+    <div class="about-link">
+        <p>New to Habit Tracker? <a href="about.html">Learn more about us</a></p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function validateUsername(username) {
+    if (!username.trim()) return "Username is required.";
+    if (!/^(?=.*[A-Za-z])(?=.*[^A-Za-z0-9]).+$/.test(username))
+        return "Must include letters and one special character.";
+    return "";
+}
+
+function validatePassword(password) {
+    if (!password.trim()) return "Password is required.";
+    if (!/^[A-Z]/.test(password)) return "Password must start with capital letter.";
+    return "";
+}
+
+function togglePassword() {
+    const p = document.getElementById("password");
+    p.type = p.type === "password" ? "text" : "password";
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    let uError = validateUsername(username);
+    let pError = validatePassword(password);
+
+    document.getElementById("userError").textContent = uError;
+    document.getElementById("passError").textContent = pError;
+    document.getElementById("userSuccess").textContent = uError ? "" : "✓ Valid username";
+    document.getElementById("passSuccess").textContent = pError ? "" : "✓ Valid password";
+
+    if (!uError && !pError) {
+        // Store user info
+        localStorage.setItem("habit-user", JSON.stringify({
+            username: username,
+            loginDate: new Date().toISOString()
+        }));
+        
+        // STORE LOGIN STATUS
+        localStorage.setItem("isLoggedIn", "true");
+
+        // REDIRECT TO ABOUT PAGE FIRST
+        window.location.href = "about.html";
+    }
+});
+</script>
+
+</body>
+</html>

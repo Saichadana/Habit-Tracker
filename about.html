@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Habit Tracker</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #eef3ff 100%);
+            color: #1b2a55;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #4c6ef5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .back-button:hover {
+            background: #3a56d4;
+            transform: translateY(-2px);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 40px;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #4c6ef5;
+        }
+        
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1b2a55;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            background: #4c6ef5;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(76, 110, 245, 0.3);
+            border-radius: 8px;
+        }
+        
+        .cta-button:hover {
+            background: #3a56d4;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(76, 110, 245, 0.4);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(50, 70, 120, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #4c6ef5;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #1b2a55;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #4c6ef5 0%, #3a56d4 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stat-item h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .testimonials {
+            margin: 60px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(50, 70, 120, 0.08);
+            margin: 30px auto;
+            max-width: 600px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #1b2a55;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+            
+            .stats-section {
+                padding: 40px 20px;
+            }
+            
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="login.html" class="back-button">← Back to Login</a>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">📊</div>
+            <h1>About Habit Tracker</h1>
+            <p class="subtitle">Your personal companion for building better habits, one day at a time.</p>
+            <!-- SINGLE CTA BUTTON AT THE TOP -->
+            <a href="dashboard.html" class="cta-button">Start Your Habit Journey Today →</a>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Track Daily Habits</h3>
+                <p>Monitor your daily routines, set goals, and track your progress with intuitive charts and analytics.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Visual Progress</h3>
+                <p>See your improvement with beautiful graphs and progress bars that motivate you to keep going.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Daily Challenges</h3>
+                <p>Complete daily challenges to earn streaks and build consistency in your habit journey.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Smart Reminders</h3>
+                <p>Never miss a habit with personalized reminders and notifications tailored to your schedule.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Access your habit tracker anywhere, anytime. Works perfectly on all your devices.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Privacy First</h3>
+                <p>Your data stays on your device. We don't track or store your personal information.</p>
+            </div>
+        </div>
+        
+        <div class="stats-section">
+            <h2>Why Choose Habit Tracker?</h2>
+            <p style="opacity: 0.9; max-width: 600px; margin: 20px auto;">Join thousands of users who have transformed their lives by building consistent habits.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h2>21+</h2>
+                    <p>Days to form a habit</p>
+                </div>
+                <div class="stat-item">
+                    <h2>94%</h2>
+                    <p>User satisfaction rate</p>
+                </div>
+                <div class="stat-item">
+                    <h2>5⭐</h2>
+                    <p>Average rating</p>
+                </div>
+                <div class="stat-item">
+                    <h2>10k+</h2>
+                    <p>Active users</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonials">
+            <h2 style="text-align: center; margin-bottom: 40px;">What Our Users Say</h2>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Habit Tracker helped me build a consistent meditation practice. After 30 days, I feel more focused and calm than ever before."</p>
+                <p class="testimonial-author">– Sarah M., Daily User</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The daily challenges kept me motivated. I've lost 10 pounds by tracking my exercise and healthy eating habits consistently."</p>
+                <p class="testimonial-author">– Michael T., Fitness Enthusiast</p>
+            </div>
+        </div>
+        
+        <!-- NO BOTTOM BUTTON - REMOVED AS REQUESTED -->
+    </div>
+</body>
+</html>

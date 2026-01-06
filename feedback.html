@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Habit Tracker</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .feedback-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #4c6ef5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .stats-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .stats-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+        }
+        
+        .stat-value {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .rating-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .rating-star {
+            font-size: 32px;
+            color: #dee2e6;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .rating-star:hover,
+        .rating-star.active {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #4c6ef5;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .checkbox-group label {
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #4c6ef5 0%, #3a56d4 100%);
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 110, 245, 0.4);
+        }
+        
+        .skip-btn {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 2px solid #dee2e6;
+        }
+        
+        .skip-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .thank-you-message {
+            display: none;
+            padding: 30px;
+        }
+        
+        .thank-you-message .logo {
+            font-size: 64px;
+            color: #2ecc71;
+        }
+        
+        .thank-you-message h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .thank-you-message p {
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+        
+        .home-btn {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        @media (max-width: 600px) {
+            .feedback-container {
+                padding: 25px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+            }
+            
+            .rating-star {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="feedback-container">
+        <div id="feedbackForm">
+            <div class="logo">📊</div>
+            <h1>How was your experience?</h1>
+            <p class="subtitle">Your feedback helps us improve Habit Tracker</p>
+            
+            <div class="stats-card">
+                <h3><i class="fas fa-chart-line"></i> Your Session Stats</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Total Habits Tracked:</span>
+                    <span class="stat-value" id="totalHabits">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Current Streak:</span>
+                    <span class="stat-value" id="currentStreak">0 days</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Session Duration:</span>
+                    <span class="stat-value" id="sessionDuration">0 min</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>How would you rate your experience?</label>
+                <div class="rating-container">
+                    <div class="rating-star" data-value="1">★</div>
+                    <div class="rating-star" data-value="2">★</div>
+                    <div class="rating-star" data-value="3">★</div>
+                    <div class="rating-star" data-value="4">★</div>
+                    <div class="rating-star" data-value="5">★</div>
+                </div>
+                <input type="hidden" id="ratingValue" value="0">
+            </div>
+            
+            <div class="form-group">
+                <label for="feedbackText">What can we improve? (Optional)</label>
+                <textarea id="feedbackText" placeholder="Share your thoughts, suggestions, or any issues you encountered..."></textarea>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="emailUpdates">
+                <label for="emailUpdates">Send me tips and updates about habit building</label>
+            </div>
+            
+            <div class="buttons-container">
+                <button class="btn submit-btn" id="submitFeedback">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+                <button class="btn skip-btn" id="skipFeedback">
+                    <i class="fas fa-forward"></i> Skip & Logout
+                </button>
+            </div>
+        </div>
+        
+        <div class="thank-you-message" id="thankYouMessage">
+            <div class="logo">🎉</div>
+            <h2>Thank You!</h2>
+            <p>Your feedback has been submitted successfully.</p>
+            <a href="index.html" class="home-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Get session stats from localStorage
+        function loadSessionStats() {
+            const habits = JSON.parse(localStorage.getItem('habits')) || [];
+            const totalHabits = habits.length;
+            
+            const currentStreak = localStorage.getItem('current-streak') || '0';
+            
+            // Calculate session duration (simulated)
+            const loginDate = localStorage.getItem('last-login-date');
+            let sessionDuration = 'N/A';
+            if (loginDate) {
+                const loginTime = new Date(loginDate).getTime();
+                const currentTime = new Date().getTime();
+                const duration = Math.floor((currentTime - loginTime) / (1000 * 60)); // in minutes
+                sessionDuration = duration > 0 ? `${duration} min` : 'Just started';
+            }
+            
+            // Update UI
+            document.getElementById('totalHabits').textContent = totalHabits;
+            document.getElementById('currentStreak').textContent = `${currentStreak} days`;
+            document.getElementById('sessionDuration').textContent = sessionDuration;
+        }
+        
+        // Rating functionality
+        const ratingStars = document.querySelectorAll('.rating-star');
+        const ratingValue = document.getElementById('ratingValue');
+        
+        ratingStars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.getAttribute('data-value'));
+                ratingValue.value = value;
+                
+                // Update star display
+                ratingStars.forEach(s => {
+                    const starValue = parseInt(s.getAttribute('data-value'));
+                    if (starValue <= value) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Hover effect
+            star.addEventListener('mouseover', () => {
+                const value = parseInt(star.getAttribute('data-value'));
+                ratingStars.forEach(s => {
+                    const starValue = parseInt(s.getAttribute('data-value'));
+                    if (starValue <= value) {
+                        s.style.color = '#ffc107';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', () => {
+                const currentValue = parseInt(ratingValue.value);
+                ratingStars.forEach(s => {
+                    const starValue = parseInt(s.getAttribute('data-value'));
+                    if (starValue > currentValue) {
+                        s.style.color = '#dee2e6';
+                    }
+                });
+            });
+        });
+        
+        // Submit feedback
+        document.getElementById('submitFeedback').addEventListener('click', () => {
+            const rating = parseInt(ratingValue.value);
+            const feedbackText = document.getElementById('feedbackText').value.trim();
+            const emailUpdates = document.getElementById('emailUpdates').checked;
+            
+            // Validate rating
+            if (rating === 0) {
+                alert('Please select a rating before submitting.');
+                return;
+            }
+            
+            // Prepare feedback data
+            const feedbackData = {
+                rating: rating,
+                feedback: feedbackText,
+                emailUpdates: emailUpdates,
+                timestamp: new Date().toISOString(),
+                totalHabits: document.getElementById('totalHabits').textContent,
+                currentStreak: document.getElementById('currentStreak').textContent
+            };
+            
+            // Store feedback in localStorage
+            const existingFeedback = JSON.parse(localStorage.getItem('habit-feedback') || '[]');
+            existingFeedback.push(feedbackData);
+            localStorage.setItem('habit-feedback', JSON.stringify(existingFeedback));
+            
+            // Clear login status
+            localStorage.removeItem('isLoggedIn');
+            
+            // Show thank you message
+            document.getElementById('feedbackForm').style.display = 'none';
+            document.getElementById('thankYouMessage').style.display = 'block';
+        });
+        
+        // Skip feedback
+        document.getElementById('skipFeedback').addEventListener('click', () => {
+            // Clear login status
+            localStorage.removeItem('isLoggedIn');
+            
+            // Redirect to home page
+            window.location.href = 'index.html';
+        });
+        
+        // Initialize
+        loadSessionStats();
+    </script>
+</body>
+</html>
